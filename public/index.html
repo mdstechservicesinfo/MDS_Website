@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#040610" />
 
+    <!-- Security: Force all HTTP resources to upgrade to HTTPS -->
+    <!-- <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"> -->
+
     <!-- Primary SEO -->
     <title>MDS Software Development Services | Innovation. Code. Solutions.</title>
     <meta name="description" content="MDS Software Development Services is a Philippine-based software company offering web development, mobile apps, custom software, UI/UX design, and more. Founded by Arem Jay Mendoza." />
@@ -19,10 +22,10 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mdstechservices-ph.web.app/" />
+    <meta property="og:url" content="https://mdstechservices-ph.online/" />
     <meta property="og:title" content="MDS Software Development Services | Innovation. Code. Solutions." />
     <meta property="og:description" content="High-quality, secure, and innovative software solutions for businesses across the Philippines and beyond." />
-    <meta property="og:image" content="https://mdstechservices-ph.web.app/logo.png" />
+    <meta property="og:image" content="https://mdstechservices-ph.online/logo.png" />
     <meta property="og:locale" content="en_PH" />
     <meta property="og:site_name" content="MDS Software Development Services" />
 
@@ -30,13 +33,23 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MDS Software Development Services" />
     <meta name="twitter:description" content="High-quality, secure, and innovative software solutions for businesses across the Philippines and beyond." />
-    <meta name="twitter:image" content="https://mdstechservices-ph.web.app/logo.png" />
+    <meta name="twitter:image" content="https://mdstechservices-ph.online/logo.png" />
 
     <!-- Canonical -->
-    <link rel="canonical" href="https://mdstechservices-ph.web.app/" />
+    <link rel="canonical" href="https://mdstechservices-ph.online/" />
 
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Prevent white flash on page transitions -->
+    <style>
+      html, body, #root {
+        background: #040610;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+      }
+    </style>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
