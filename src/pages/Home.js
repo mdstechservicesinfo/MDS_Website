@@ -1,8 +1,8 @@
-import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import { Helmet } from 'react-helmet-async';
-import PageTransition from '../components/PageTransition';
+import React, { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import { Helmet } from "react-helmet-async";
+import PageTransition from "../components/PageTransition";
 
 function Home() {
   const statsRef = useRef(null);
@@ -10,37 +10,41 @@ function Home() {
 
   useEffect(() => {
     // Scroll reveal
-    const revealEls = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => revealObserver.observe(el));
+    const revealEls = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.12 },
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
 
     // Counter animation
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting && !countersStarted.current) {
-          countersStarted.current = true;
-          document.querySelectorAll('[data-count]').forEach(el => {
-            const target = parseFloat(el.dataset.count);
-            const isPercent = el.dataset.suffix === '%';
-            const duration = 1800;
-            const start = performance.now();
-            const update = (now) => {
-              const progress = Math.min((now - start) / duration, 1);
-              const eased = 1 - Math.pow(1 - progress, 3);
-              el.textContent = Math.round(eased * target) + (el.dataset.suffix || '');
-              if (progress < 1) requestAnimationFrame(update);
-            };
-            requestAnimationFrame(update);
-          });
-        }
-      });
-    }, { threshold: 0.3 });
+    const counterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting && !countersStarted.current) {
+            countersStarted.current = true;
+            document.querySelectorAll("[data-count]").forEach((el) => {
+              const target = parseFloat(el.dataset.count);
+              const duration = 1800;
+              const start = performance.now();
+              const update = (now) => {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent =
+                  Math.round(eased * target) + (el.dataset.suffix || "");
+                if (progress < 1) requestAnimationFrame(update);
+              };
+              requestAnimationFrame(update);
+            });
+          }
+        });
+      },
+      { threshold: 0.3 },
+    );
     if (statsRef.current) counterObserver.observe(statsRef.current);
 
     return () => {
@@ -49,9 +53,45 @@ function Home() {
     };
   }, []);
 
+  // FIX: Particles moved from dangerouslySetInnerHTML <script> to useEffect.
+  // The old approach injected DOM nodes with no cleanup — they persisted after
+  // navigation and bled through into other pages (the "crosshair/matrix" glitch).
+  // Now they are properly removed when the Home component unmounts.
+  useEffect(() => {
+    const container = document.getElementById("home-particles");
+    if (!container) return;
+    const particles = [];
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement("div");
+      p.className = "hero-particle";
+      const size = Math.random() * 2.5 + 1;
+      p.style.cssText = [
+        `width:${size}px`,
+        `height:${size}px`,
+        `left:${Math.random() * 100}%`,
+        `animation-duration:${Math.random() * 12 + 8}s`,
+        `animation-delay:${Math.random() * 10}s`,
+        `opacity:${Math.random() * 0.4 + 0.1}`,
+      ].join(";");
+      container.appendChild(p);
+      particles.push(p);
+    }
+    // Cleanup: remove every injected particle when Home unmounts
+    return () => {
+      particles.forEach((p) => p.remove());
+    };
+  }, []);
+
   return (
     <PageTransition>
-      <div style={{ background: '#040610', minHeight: '100vh', color: '#fff', overflowX: 'hidden' }}>
+      <div
+        style={{
+          background: "#040610",
+          minHeight: "100vh",
+          color: "#fff",
+          overflowX: "hidden",
+        }}
+      >
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -611,17 +651,43 @@ function Home() {
         <Navbar />
 
         <Helmet>
-          <title>MDS Software Development Services | Innovation. Code. Solutions.</title>
-          <meta name="description" content="MDS Software Development Services designs and builds high-quality web, mobile, and custom software solutions for businesses across the Philippines and beyond." />
+          <title>
+            MDS Software Development Services | Innovation. Code. Solutions.
+          </title>
+          <meta
+            name="description"
+            content="MDS Software Development Services designs and builds high-quality web, mobile, and custom software solutions for businesses across the Philippines and beyond."
+          />
           <meta property="og:type" content="website" />
-          <meta property="og:url" content="https://mdstechservices-ph.online/" />
-          <meta property="og:title" content="MDS Software Development Services | Innovation. Code. Solutions." />
-          <meta property="og:description" content="MDS Software Development Services designs and builds high-quality web, mobile, and custom software solutions for businesses across the Philippines and beyond." />
-          <meta property="og:image" content="https://mdstechservices-ph.online/logo.png" />
+          <meta
+            property="og:url"
+            content="https://mdstechservices-ph.online/"
+          />
+          <meta
+            property="og:title"
+            content="MDS Software Development Services | Innovation. Code. Solutions."
+          />
+          <meta
+            property="og:description"
+            content="MDS Software Development Services designs and builds high-quality web, mobile, and custom software solutions for businesses across the Philippines and beyond."
+          />
+          <meta
+            property="og:image"
+            content="https://mdstechservices-ph.online/logo.png"
+          />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content="MDS Software Development Services | Innovation. Code. Solutions." />
-          <meta name="twitter:description" content="MDS Software Development Services designs and builds high-quality web, mobile, and custom software solutions for businesses across the Philippines and beyond." />
-          <meta name="twitter:image" content="https://mdstechservices-ph.online/logo.png" />
+          <meta
+            name="twitter:title"
+            content="MDS Software Development Services | Innovation. Code. Solutions."
+          />
+          <meta
+            name="twitter:description"
+            content="MDS Software Development Services designs and builds high-quality web, mobile, and custom software solutions for businesses across the Philippines and beyond."
+          />
+          <meta
+            name="twitter:image"
+            content="https://mdstechservices-ph.online/logo.png"
+          />
           <link rel="canonical" href="https://mdstechservices-ph.online/" />
         </Helmet>
 
@@ -637,15 +703,22 @@ function Home() {
               Philippine-Based · Est. by Arem Jay Mendoza
             </div>
             <h1 className="hero-title">
-              Build Smarter.<br />
+              Build Smarter.
+              <br />
               <span className="line2">Scale Faster.</span>
             </h1>
             <p className="hero-desc">
-              MDS Software Development Services designs and builds high-quality web, mobile, and custom software solutions for businesses across the Philippines and beyond.
+              MDS Software Development Services designs and builds high-quality
+              web, mobile, and custom software solutions for businesses across
+              the Philippines and beyond.
             </p>
             <div className="hero-actions">
-              <Link to="/services" className="btn-main">Explore Our Services</Link>
-              <Link to="/contact" className="btn-ghost">Get a Free Quote →</Link>
+              <Link to="/services" className="btn-main">
+                Explore Our Services
+              </Link>
+              <Link to="/contact" className="btn-ghost">
+                Get a Free Quote →
+              </Link>
             </div>
           </div>
         </section>
@@ -654,26 +727,50 @@ function Home() {
         <div className="trusted">
           <div className="trusted-inner">
             <span className="trusted-label">Built with</span>
-            {['React.js', 'Node.js', 'Firebase', 'MongoDB', '.NET', 'MySQL', 'Flutter', 'REST API'].map(t => (
-              <span key={t} className="tech-pill">{t}</span>
+            {[
+              "React.js",
+              "Node.js",
+              "Firebase",
+              "MongoDB",
+              ".NET",
+              "MySQL",
+              "Flutter",
+              "REST API",
+            ].map((t) => (
+              <span key={t} className="tech-pill">
+                {t}
+              </span>
             ))}
           </div>
         </div>
 
         {/* STATS */}
-        <div style={{ padding: '0 24px' }} ref={statsRef}>
+        <div style={{ padding: "0 24px" }} ref={statsRef}>
           <div className="stats">
             {[
-              { num: '9+', label: 'Services Offered', count: '9', suffix: '+' },
-              { num: '10+', label: 'Technologies', count: '10', suffix: '+' },
-              { num: '100%', label: 'Client Focused', count: '100', suffix: '%' },
-              { num: '24/7', label: 'Support', count: null },
+              { num: "9+", label: "Services Offered", count: "9", suffix: "+" },
+              { num: "10+", label: "Technologies", count: "10", suffix: "+" },
+              {
+                num: "100%",
+                label: "Client Focused",
+                count: "100",
+                suffix: "%",
+              },
+              { num: "24/7", label: "Support", count: null },
             ].map((s, i) => (
-              <div className="stat-box reveal" key={i} style={{ transitionDelay: `${i * 0.1}s` }}>
+              <div
+                className="stat-box reveal"
+                key={i}
+                style={{ transitionDelay: `${i * 0.1}s` }}
+              >
                 <div className="stat-num">
                   {s.count ? (
-                    <span data-count={s.count} data-suffix={s.suffix}>0{s.suffix}</span>
-                  ) : s.num}
+                    <span data-count={s.count} data-suffix={s.suffix}>
+                      0{s.suffix}
+                    </span>
+                  ) : (
+                    s.num
+                  )}
                 </div>
                 <div className="stat-label">{s.label}</div>
               </div>
@@ -684,18 +781,55 @@ function Home() {
         {/* SERVICES */}
         <div className="services-wrap">
           <div className="services-inner">
-            <span className="section-tag reveal">// what we do</span>
-            <h2 className="section-heading reveal">Services Built for<br /><span>Modern Businesses</span></h2>
+            <span className="section-tag reveal">{"// what we do"}</span>
+            <h2 className="section-heading reveal">
+              Services Built for
+              <br />
+              <span>Modern Businesses</span>
+            </h2>
             <div className="services-grid">
               {[
-                { icon: '🌐', num: '01', title: 'Web App Development', desc: 'Modern, responsive web applications built with cutting-edge frameworks and best practices.' },
-                { icon: '📱', num: '02', title: 'Mobile Development', desc: 'Android and cross-platform mobile apps tailored precisely to your business needs.' },
-                { icon: '⚙️', num: '03', title: 'Custom Software', desc: 'Fully customized software solutions designed around your specific operational workflow.' },
-                { icon: '🎨', num: '04', title: 'UI/UX Design', desc: 'Beautiful, intuitive interfaces that users love — designed with purpose and precision.' },
-                { icon: '🗄️', num: '05', title: 'Database Management', desc: 'Structured, secure, and optimized database design, management, and administration.' },
-                { icon: '🤖', num: '06', title: 'Automation Solutions', desc: 'Digital workflow automation that boosts efficiency and eliminates manual bottlenecks.' },
+                {
+                  icon: "🌐",
+                  num: "01",
+                  title: "Web App Development",
+                  desc: "Modern, responsive web applications built with cutting-edge frameworks and best practices.",
+                },
+                {
+                  icon: "📱",
+                  num: "02",
+                  title: "Mobile Development",
+                  desc: "Android and cross-platform mobile apps tailored precisely to your business needs.",
+                },
+                {
+                  icon: "⚙️",
+                  num: "03",
+                  title: "Custom Software",
+                  desc: "Fully customized software solutions designed around your specific operational workflow.",
+                },
+                {
+                  icon: "🎨",
+                  num: "04",
+                  title: "UI/UX Design",
+                  desc: "Beautiful, intuitive interfaces that users love — designed with purpose and precision.",
+                },
+                {
+                  icon: "🗄️",
+                  num: "05",
+                  title: "Database Management",
+                  desc: "Structured, secure, and optimized database design, management, and administration.",
+                },
+                {
+                  icon: "🤖",
+                  num: "06",
+                  title: "Automation Solutions",
+                  desc: "Digital workflow automation that boosts efficiency and eliminates manual bottlenecks.",
+                },
               ].map((s, i) => (
-                <div className={`svc-card reveal reveal-d${(i % 3) + 1}`} key={i}>
+                <div
+                  className={`svc-card reveal reveal-d${(i % 3) + 1}`}
+                  key={i}
+                >
                   <div className="svc-num">{s.num}</div>
                   <span className="svc-icon">{s.icon}</span>
                   <h3>{s.title}</h3>
@@ -707,33 +841,56 @@ function Home() {
         </div>
 
         {/* WHY CHOOSE US */}
-        <div style={{ background: 'var(--bg)' }}>
+        <div style={{ background: "var(--bg)" }}>
           <div className="why-wrap">
             <div className="why-left reveal">
-              <span className="section-tag">// why mds</span>
-              <h2>We Don't Just Build.<br /><span style={{ color: '#60a5fa' }}>We Partner.</span></h2>
-              <p>Every project gets our full dedication — from first meeting to post-launch support. We treat your business goals as our own.</p>
+              <span className="section-tag">{"// why mds"}</span>
+              <h2>
+                We Don't Just Build.
+                <br />
+                <span style={{ color: "#60a5fa" }}>We Partner.</span>
+              </h2>
+              <p>
+                Every project gets our full dedication — from first meeting to
+                post-launch support. We treat your business goals as our own.
+              </p>
               <ul className="check-list">
                 {[
-                  'Professional & dedicated development team',
-                  'Client-centered approach on every project',
-                  'Secure, scalable, and future-proof systems',
-                  'Affordable and flexible service packages',
-                  'Transparent communication at every stage',
-                  'Long-term technical support & maintenance',
+                  "Professional & dedicated development team",
+                  "Client-centered approach on every project",
+                  "Secure, scalable, and future-proof systems",
+                  "Affordable and flexible service packages",
+                  "Transparent communication at every stage",
+                  "Long-term technical support & maintenance",
                 ].map((item, i) => (
-                  <li key={i}><span className="check-icon">✓</span>{item}</li>
+                  <li key={i}>
+                    <span className="check-icon">✓</span>
+                    {item}
+                  </li>
                 ))}
               </ul>
             </div>
             <div className="why-cards reveal reveal-d2">
               {[
-                { title: 'Founded with Purpose', desc: 'Built to help Philippine businesses modernize through reliable, innovative software.', span: true },
-                { title: 'Full-Stack Team', desc: 'React, Node, Firebase, MongoDB, .NET and more.' },
-                { title: 'Deployed Projects', desc: 'Real clients, real results, real satisfaction.' },
-                { title: 'Always Learning', desc: 'We adopt the latest technologies constantly.' },
+                {
+                  title: "Founded with Purpose",
+                  desc: "Built to help Philippine businesses modernize through reliable, innovative software.",
+                  span: true,
+                },
+                {
+                  title: "Full-Stack Team",
+                  desc: "React, Node, Firebase, MongoDB, .NET and more.",
+                },
+                {
+                  title: "Deployed Projects",
+                  desc: "Real clients, real results, real satisfaction.",
+                },
+                {
+                  title: "Always Learning",
+                  desc: "We adopt the latest technologies constantly.",
+                },
               ].map((c, i) => (
-                <div className={`why-card ${c.span ? 'span2' : ''}`} key={i}>
+                <div className={`why-card ${c.span ? "span2" : ""}`} key={i}>
                   <h4>{c.title}</h4>
                   <p>{c.desc}</p>
                 </div>
@@ -745,36 +902,45 @@ function Home() {
         {/* CTA */}
         <div className="cta-wrap">
           <div className="cta-glow" />
-          <h2 className="reveal">Ready to Build Something<br /><span style={{ color: '#60a5fa' }}>Extraordinary?</span></h2>
-          <p className="reveal reveal-d1">Let's turn your idea into a powerful digital product. We're ready when you are.</p>
-          <Link to="/contact" className="btn-main reveal reveal-d2" style={{ position: 'relative', display: 'inline-block' }}>
+          <h2 className="reveal">
+            Ready to Build Something
+            <br />
+            <span style={{ color: "#60a5fa" }}>Extraordinary?</span>
+          </h2>
+          <p className="reveal reveal-d1">
+            Let's turn your idea into a powerful digital product. We're ready
+            when you are.
+          </p>
+          <Link
+            to="/contact"
+            className="btn-main reveal reveal-d2"
+            style={{ position: "relative", display: "inline-block" }}
+          >
             Start Your Project →
           </Link>
         </div>
 
         {/* FOOTER */}
-        <footer style={{ background: 'var(--bg)', borderTop: '1px solid rgba(255,255,255,0.06)', padding: '32px 40px' }}>
+        <footer
+          style={{
+            background: "var(--bg)",
+            borderTop: "1px solid rgba(255,255,255,0.06)",
+            padding: "32px 40px",
+          }}
+        >
           <div className="footer">
-            <div className="footer-brand">MDS Software Development Services</div>
+            <div className="footer-brand">
+              MDS Software Development Services
+            </div>
             <div className="footer-right">
-              📧 <a href="mailto:mdstechservices.info@gmail.com">mdstechservices.info@gmail.com</a> · © 2025 All rights reserved.
+              📧{" "}
+              <a href="mailto:mdstechservices.info@gmail.com">
+                mdstechservices.info@gmail.com
+              </a>{" "}
+              · © 2025 All rights reserved.
             </div>
           </div>
         </footer>
-
-        <script dangerouslySetInnerHTML={{ __html: `
-          (function() {
-            var container = document.getElementById('home-particles');
-            if (!container) return;
-            for (var i = 0; i < 16; i++) {
-              var p = document.createElement('div');
-              p.className = 'hero-particle';
-              var size = Math.random() * 2.5 + 1;
-              p.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (Math.random()*100) + '%;animation-duration:' + (Math.random()*12+8) + 's;animation-delay:' + (Math.random()*10) + 's;opacity:' + (Math.random()*0.4+0.1) + ';';
-              container.appendChild(p);
-            }
-          })();
-        `}} />
       </div>
     </PageTransition>
   );

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,16 +8,27 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => { setIsOpen(false); }, [location]);
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
 
-  const links = ['Home', 'About', 'Services', 'Projects', 'Packages'];
+  const links = ["Home", "About", "Services", "Projects", "Packages"];
 
-  const getPath = (link) => link === 'Home' ? '/' : `/${link.toLowerCase()}`;
+  const getPath = (link) => (link === "Home" ? "/" : `/${link.toLowerCase()}`);
   const isActive = (link) => location.pathname === getPath(link);
+
+  const handleNavClick = (e, link) => {
+    if (isActive(link)) {
+      e.preventDefault();
+      window.history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+      window.location.reload();
+    }
+  };
 
   return (
     <>
@@ -47,11 +58,11 @@ function Navbar() {
           top: 0; left: 0; right: 0;
           z-index: 1000;
           padding: 0 40px;
-          background: ${scrolled ? 'rgba(4,6,16,0.97)' : 'rgba(4,6,16,0.4)'};
-          backdrop-filter: ${scrolled ? 'blur(32px) saturate(1.8)' : 'blur(12px)'};
-          -webkit-backdrop-filter: ${scrolled ? 'blur(32px) saturate(1.8)' : 'blur(12px)'};
-          border-bottom: 1px solid ${scrolled ? 'rgba(255,255,255,0.07)' : 'transparent'};
-          box-shadow: ${scrolled ? '0 4px 32px rgba(0,0,0,0.4), 0 1px 0 rgba(37,99,235,0.08)' : 'none'};
+          background: ${scrolled ? "rgba(4,6,16,0.97)" : "rgba(4,6,16,0.4)"};
+          backdrop-filter: ${scrolled ? "blur(32px) saturate(1.8)" : "blur(12px)"};
+          -webkit-backdrop-filter: ${scrolled ? "blur(32px) saturate(1.8)" : "blur(12px)"};
+          border-bottom: 1px solid ${scrolled ? "rgba(255,255,255,0.07)" : "transparent"};
+          box-shadow: ${scrolled ? "0 4px 32px rgba(0,0,0,0.4), 0 1px 0 rgba(37,99,235,0.08)" : "none"};
           transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
           animation: navSlideDown 0.6s cubic-bezier(0.4,0,0.2,1) both;
         }
@@ -60,7 +71,7 @@ function Navbar() {
         .nav-inner {
           max-width: 1280px;
           margin: 0 auto;
-          height: ${scrolled ? '62px' : '88px'};
+          height: ${scrolled ? "62px" : "88px"};
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -78,7 +89,7 @@ function Navbar() {
         .brand-mds {
           font-family: 'Outfit', sans-serif;
           font-weight: 900;
-          font-size: ${scrolled ? '28px' : '36px'};
+          font-size: ${scrolled ? "28px" : "36px"};
           letter-spacing: -0.04em;
           background: linear-gradient(135deg, #2563eb 0%, #06b6d4 60%, #22d3ee 100%);
           -webkit-background-clip: text;
@@ -94,7 +105,7 @@ function Navbar() {
         }
         .brand-divider {
           width: 1px;
-          height: ${scrolled ? '24px' : '34px'};
+          height: ${scrolled ? "24px" : "34px"};
           background: linear-gradient(to bottom, transparent, rgba(37,99,235,0.4), transparent);
           transition: height 0.4s cubic-bezier(0.4,0,0.2,1);
         }
@@ -107,7 +118,7 @@ function Navbar() {
         .brand-text-top {
           font-family: 'Outfit', sans-serif;
           font-weight: 700;
-          font-size: ${scrolled ? '13px' : '15px'};
+          font-size: ${scrolled ? "13px" : "15px"};
           color: rgba(255,255,255,0.9);
           letter-spacing: -0.01em;
           transition: font-size 0.4s ease;
@@ -119,8 +130,8 @@ function Navbar() {
           color: rgba(6,182,212,0.7);
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          max-height: ${scrolled ? '0px' : '20px'};
-          opacity: ${scrolled ? '0' : '1'};
+          max-height: ${scrolled ? "0px" : "20px"};
+          opacity: ${scrolled ? "0" : "1"};
           overflow: hidden;
           transition: max-height 0.35s ease, opacity 0.25s ease;
         }
@@ -166,7 +177,7 @@ function Navbar() {
 
         /* ── CTA BUTTON ── */
         .nav-cta {
-          padding: ${scrolled ? '9px 22px' : '11px 26px'};
+          padding: ${scrolled ? "9px 22px" : "11px 26px"};
           background: linear-gradient(135deg, #2563eb, #06b6d4);
           border-radius: 10px;
           font-family: 'Outfit', sans-serif;
@@ -202,7 +213,7 @@ function Navbar() {
           height: 2px;
           background: linear-gradient(90deg, #2563eb, #06b6d4, #22d3ee);
           width: var(--scroll-progress, 0%);
-          opacity: ${scrolled ? '1' : '0'};
+          opacity: ${scrolled ? "1" : "0"};
           transition: opacity 0.4s ease;
           border-radius: 0 2px 2px 0;
         }
@@ -293,7 +304,7 @@ function Navbar() {
         }
         @media (max-width: 768px) {
           .nav-wrap { padding: 0 20px; }
-          .brand-mds { font-size: ${scrolled ? '22px' : '26px'} !important; }
+          .brand-mds { font-size: ${scrolled ? "22px" : "26px"} !important; }
           .brand-text-top { font-size: 11px !important; }
           .brand-text-bottom { display: none; }
         }
@@ -313,17 +324,22 @@ function Navbar() {
             <span className="brand-mds">MDS</span>
             <div className="brand-divider" />
             <div className="brand-text-group">
-              <span className="brand-text-top">Software Development Services</span>
-              <span className="brand-text-bottom">Innovation · Code · Solutions</span>
+              <span className="brand-text-top">
+                Software Development Services
+              </span>
+              <span className="brand-text-bottom">
+                Innovation · Code · Solutions
+              </span>
             </div>
           </Link>
 
           <ul className="nav-links">
-            {links.map((link, i) => (
+            {links.map((link) => (
               <li key={link}>
                 <Link
                   to={getPath(link)}
-                  className={isActive(link) ? 'active' : ''}
+                  className={isActive(link) ? "active" : ""}
+                  onClick={(e) => handleNavClick(e, link)}
                 >
                   {link}
                 </Link>
@@ -331,29 +347,40 @@ function Navbar() {
             ))}
           </ul>
 
-          <Link to="/contact" className="nav-cta">Contact Us</Link>
+          <Link to="/contact" className="nav-cta">
+            Contact Us
+          </Link>
 
           <button
-            className={`hamburger ${isOpen ? 'open' : ''}`}
+            className={`hamburger ${isOpen ? "open" : ""}`}
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
-            <span /><span /><span />
+            <span />
+            <span />
+            <span />
           </button>
         </div>
 
-        <div className={`mobile-nav ${isOpen ? 'open' : ''}`}>
-          {links.map(link => (
+        <div className={`mobile-nav ${isOpen ? "open" : ""}`}>
+          {links.map((link) => (
             <Link
               key={link}
               to={getPath(link)}
-              className={isActive(link) ? 'active' : ''}
-              onClick={() => setIsOpen(false)}
+              className={isActive(link) ? "active" : ""}
+              onClick={(e) => {
+                handleNavClick(e, link);
+                setIsOpen(false);
+              }}
             >
               {link}
             </Link>
           ))}
-          <Link to="/contact" className="mobile-cta" onClick={() => setIsOpen(false)}>
+          <Link
+            to="/contact"
+            className="mobile-cta"
+            onClick={() => setIsOpen(false)}
+          >
             Contact Us →
           </Link>
         </div>
@@ -367,12 +394,16 @@ function ScrollProgress() {
   useEffect(() => {
     const update = () => {
       const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.documentElement.style.setProperty('--scroll-progress', `${progress}%`);
+      document.documentElement.style.setProperty(
+        "--scroll-progress",
+        `${progress}%`,
+      );
     };
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
   return null;
 }
